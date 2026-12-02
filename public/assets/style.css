@@ -233,17 +233,6 @@ li + li {
   filter: brightness(1.08);
 }
 
-/* チャットに出る文面の見本（アスキーアートなど）。チャットと同じく等幅にしない */
-.chat-sample {
-  font-family: inherit;
-  white-space: pre;
-  overflow-x: auto;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-}
-
 .notice {
   padding: 0.5rem 0.75rem;
   border-left: 4px solid var(--accent);
