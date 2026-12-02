@@ -291,3 +291,105 @@ td:first-child code {
 .toc ul {
   margin: 0;
 }
+
+/* パソコンでだけ出す目次（もとは目次のなかった長い文書。スマホの見た目は変えない） */
+.toc-desktop {
+  display: none;
+}
+
+/*
+ * 広い画面（パソコン）: スマホと同じ細い1列を真ん中に置くと左右が大きく空くため、幅を広げて並べる。
+ * - 紹介のページ: まとまり（section）を .grid-2 / .grid-3 で、カードを .cards で横に並べる
+ * - 長い文書（目次のあるページ）: 左に目次を固定し、右に本文
+ * - 長い文章の行は、読みやすい長さで折り返す
+ * どれも狭い画面では効かず、スマホの表示は変わらない
+ */
+@media (min-width: 64rem) {
+  :root {
+    --max: 72rem;
+  }
+
+  .wrap {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* .wrap の余白の指定で main の上下の余白が消えていたため、ここで付け直す */
+  main.wrap {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero > p,
+  main > p,
+  main > ul,
+  main > ol {
+    max-width: 48rem;
+  }
+
+  .grid-2,
+  .grid-3 {
+    display: grid;
+    gap: 0 3rem;
+    align-items: start;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .cards > .card {
+    margin: 0;
+  }
+
+  /* 長い文書: 左に目次（画面に残す）、右に本文 */
+  main:has(> .toc) {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 48rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  main:has(> .toc) > * {
+    grid-column: 2;
+  }
+
+  main:has(> .toc) > .toc {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 300;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    font-size: 0.9rem;
+  }
+
+  main:has(> .toc) > .toc ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  main:has(> .toc) > .toc li + li {
+    margin-top: 0.4rem;
+  }
+
+  main:has(> .toc) > h2:first-of-type {
+    margin-top: 1.5rem;
+  }
+}
