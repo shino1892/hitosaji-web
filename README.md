@@ -20,7 +20,7 @@ Spoon のボット「ひとさじBot」の紹介サイトです。ボットの�
 | `public/lens/index.html` | `/lens/` | Listener Lens の紹介 |
 | `public/lens/privacy.html` | `/lens/privacy` | Listener Lens のプライバシーポリシー |
 | `public/404.html` | 見つからないとき | Cloudflare Pages が自動で使います |
-| `public/assets/` | `/assets/` | 共通の CSS とファビコン |
+| `public/assets/` | `/assets/` | 共通の CSS とファビコン。CSS は1日キャッシュされるため、変えたら全ページの `style.css?v=` の日付を上げる（古い CSS と新しい HTML が組み合わさらないように） |
 | `public/_headers` | — | セキュリティのヘッダー（CSP など） |
 
 Cloudflare Pages は `.html` を省いた URL で配信し、`/privacy.html` へのアクセスは `/privacy` へ転送します。
