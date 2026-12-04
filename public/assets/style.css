@@ -135,9 +135,13 @@ a:hover {
   padding: 0 var(--space-4);
 }
 
+/* ---- 部品 ---- */
+
 /* ヘッダー */
 .site-header {
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
 }
 
 .site-header .wrap {
@@ -146,12 +150,17 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-1) var(--space-4);
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-3);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
 }
 
 .site-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--text);
   text-decoration: none;
 }
@@ -159,38 +168,43 @@ a:hover {
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: 0.9rem;
 }
 
-/* 指で押しやすいよう、リンクの当たり判定を広げる */
 .site-nav li {
   display: flex;
+  max-width: none;
 }
 
 .site-nav li + li {
   margin-top: 0;
 }
 
+/* 指で押しやすいよう、当たり判定を 44px 以上にする */
 .site-nav a {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   line-height: 1.4;
-  padding: 0.4rem 0.5rem;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-s);
+  color: var(--text);
   text-decoration: none;
 }
 
 .site-nav a:hover {
-  background: var(--surface);
+  background: var(--surface-2);
 }
 
+/* 今いるページ: 太字と、下の強調の線 */
 .site-nav a[aria-current="page"] {
-  color: var(--text);
   font-weight: 700;
-  background: var(--surface);
+  background: var(--surface-2);
+  box-shadow: inset 0 -3px 0 var(--accent);
 }
 
 /* 狭い画面では、サイト名の下にメニューを並べる */
@@ -198,10 +212,11 @@ a:hover {
   .site-header .wrap {
     flex-direction: column;
     align-items: flex-start;
+    gap: 0;
   }
 
   .site-nav {
-    margin-left: calc(-1 * var(--space-2));
+    margin-left: calc(-1 * var(--space-3));
   }
 }
 
@@ -213,14 +228,26 @@ main.wrap {
 
 h1 {
   font-size: 1.6rem;
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-3);
 }
 
+/* 見出し2: 下に短い強調の線 */
 h2 {
-  font-size: 1.2rem;
-  margin: 2.5rem 0 var(--space-3);
-  padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  font-size: 1.25rem;
+  margin: 2.75rem 0 var(--space-4);
+  padding-bottom: var(--space-2);
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent);
 }
 
 h3 {
@@ -249,8 +276,12 @@ li + li {
   margin-top: var(--space-1);
 }
 
+li::marker {
+  color: var(--accent);
+}
+
 .lead {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 
 .muted {
@@ -258,11 +289,25 @@ li + li {
   font-size: 0.9rem;
 }
 
+/* ページの最初のまとまり（名前と紹介） */
+.hero {
+  background: var(--surface-2);
+  border-radius: var(--radius-l);
+  padding: var(--space-5) var(--space-5) var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+
+.hero > :last-child {
+  margin-bottom: var(--space-4);
+}
+
+/* カード: やわらかい影と角丸。カードそのものは押せない（中のリンクだけ） */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-s);
-  padding: var(--space-4) 1.25rem;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-2);
+  padding: var(--space-5);
   margin: 0 0 var(--space-4);
 }
 
@@ -272,42 +317,45 @@ li + li {
 
 .card h3 {
   margin-top: 0;
+  font-size: 1.1rem;
 }
 
-/* フッター */
-.site-footer {
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.site-footer .wrap {
-  padding-top: 1.25rem;
-  padding-bottom: var(--space-6);
-}
-
-.site-footer p {
-  margin: 0 0 var(--space-2);
-}
-
+/* ボタン */
 .button {
-  display: inline-block;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-s);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-m);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition: filter var(--duration), box-shadow var(--duration);
 }
 
 .button:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.06);
+  box-shadow: var(--shadow-2);
 }
 
+/* お知らせ */
 .notice {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-left: 4px solid var(--accent);
+  border-radius: var(--radius-s);
   background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
+.notice ul {
+  margin: 0;
 }
 
 code {
@@ -315,29 +363,39 @@ code {
   white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 0.92em;
-  padding: 0 0.25em;
+  padding: 0.05em 0.35em;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--surface);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
 }
 
 /* 表。狭い画面では横にはみ出さないよう、1列目の幅を詰めて折り返す */
 table {
   width: 100%;
-  border-collapse: collapse;
-  margin: 0 0 var(--space-4);
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0 0 var(--space-5);
   font-size: 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  overflow: hidden;
 }
 
 th,
 td {
   text-align: left;
   vertical-align: top;
-  padding: 0.4rem var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--border);
 }
 
+tr:last-child > td {
+  border-bottom: 0;
+}
+
 th {
+  background: var(--surface-2);
   color: var(--muted);
   font-weight: 700;
 }
@@ -354,8 +412,9 @@ td:first-child code {
 .toc {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-s);
-  padding: var(--space-3) 1.25rem;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-3) var(--space-5);
   margin: 0 0 var(--space-5);
 }
 
@@ -363,9 +422,39 @@ td:first-child code {
   margin: 0;
 }
 
+.toc a {
+  text-decoration: none;
+}
+
+.toc a:hover {
+  text-decoration: underline;
+}
+
 /* パソコンでだけ出す目次（もとは目次のなかった長い文書。スマホの見た目は変えない） */
 .toc-desktop {
   display: none;
+}
+
+/* フッター */
+.site-footer {
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.site-footer .wrap {
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+.site-footer p {
+  margin: 0 0 var(--space-2);
+}
+
+/* フッターのリンクは行の高さを広げて、指で押し分けやすくする */
+.site-footer p + p {
+  line-height: 2.2;
 }
 
 /*
@@ -390,6 +479,10 @@ td:first-child code {
 
   h1 {
     font-size: 1.9rem;
+  }
+
+  .hero {
+    padding: var(--space-6) var(--space-6) var(--space-3);
   }
 
   .grid-2,
