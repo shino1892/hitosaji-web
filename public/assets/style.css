@@ -97,6 +97,19 @@ body {
   overflow-wrap: break-word;
 }
 
+/* 短いページでも、フッターを画面の下に置く */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body > main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
 h1,
 h2,
 h3 {
