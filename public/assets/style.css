@@ -1,26 +1,71 @@
-/* ひとさじBot サイト共通のスタイル。外部のフォントや CDN は使わない */
+/*
+ * ひとさじBot サイト共通のスタイル。外部のフォントや CDN は使わない（CSP で style-src 'self' だけ）。
+ * 土台は docs/plans/site-redesign.md（ui-ux-pro-max の Soft UI Evolution と、jp-ui-ux の日本語の組み方）
+ */
+
+/* ---- 土台: 色（役割の名前。ライト・ダークとも文字は背景に対して 4.5:1 以上） ---- */
 
 :root {
   color-scheme: light dark;
-  --bg: #fbfaf7;
+
+  --bg: #fbf8f3;
   --surface: #ffffff;
-  --text: #24221f;
-  --muted: #6b665e;
-  --border: #e4e0d8;
-  --accent: #b5652b;
-  --accent-text: #8f4c1d;
+  --surface-2: #f5efe6;
+  --text: #2a2622;
+  --muted: #605a52;
+  --border: #e8e1d6;
+  --border-strong: #8d8579;
+  --accent: #b05f25;
+  --on-accent: #ffffff;
+  --link: #8a4719;
+  --focus: #8a4719;
+  --shadow-color: 60 40 20;
+
+  /* 余白、角丸、影 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --shadow-1: 0 1px 2px rgb(var(--shadow-color) / 6%);
+  --shadow-2: 0 1px 2px rgb(var(--shadow-color) / 5%), 0 6px 16px rgb(var(--shadow-color) / 7%);
+
+  /* 文字。Web フォントは使わず OS のフォント。太さは 400 と 700 だけ */
+  --font-body: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo,
+    "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* 本文の1行の長さ（35〜45字） */
+  --measure: 40em;
+
   --max: 42rem;
+  --duration: 150ms;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1a18;
-    --surface: #242320;
-    --text: #ece8e1;
-    --muted: #a8a299;
-    --border: #3a3833;
-    --accent: #e09a62;
-    --accent-text: #eaa874;
+    --bg: #1a1816;
+    --surface: #24211e;
+    --surface-2: #2c2824;
+    --text: #efeae3;
+    --muted: #b3aca2;
+    --border: #3b3631;
+    --border-strong: #7d766c;
+    --accent: #e39d64;
+    --on-accent: #1a1816;
+    --link: #f0ad78;
+    --focus: #f0ad78;
+    --shadow-color: 0 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
   }
 }
 
@@ -35,36 +80,59 @@ html {
   text-size-adjust: 100%;
 }
 
+/* ---- 土台: 文字組み（jp-ui-ux） ---- */
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.8;
-  overflow-wrap: anywhere;
+  letter-spacing: 0;
+  /* 禁則はブラウザに任せる。単語の途中では折らない（はみ出すときだけ折る） */
   line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+}
+
+/* URL・メールアドレス・コードは、どこででも折り返してよい */
+a,
+code {
+  overflow-wrap: anywhere;
 }
 
 a {
-  color: var(--accent-text);
+  color: var(--link);
   text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--duration), background-color var(--duration);
 }
 
 a:hover {
   text-decoration-thickness: 2px;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--accent);
+/* キーボードで選んだときは、どの部品でも輪を出す */
+:focus-visible {
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-s);
 }
 
 .wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
 }
 
 /* ヘッダー */
@@ -77,9 +145,9 @@ a:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
 }
 
 .site-name {
@@ -91,7 +159,7 @@ a:focus-visible {
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
+  gap: var(--space-1) var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -111,7 +179,7 @@ a:focus-visible {
   display: block;
   line-height: 1.4;
   padding: 0.4rem 0.5rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-s);
   text-decoration: none;
 }
 
@@ -133,48 +201,52 @@ a:focus-visible {
   }
 
   .site-nav {
-    margin-left: -0.5rem;
+    margin-left: calc(-1 * var(--space-2));
   }
 }
 
-/* 本文 */
-main {
-  padding-top: 2rem;
-  padding-bottom: 3rem;
+/* 本文（.wrap の左右の余白を残したまま、上下の余白を付ける） */
+main.wrap {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-7);
 }
 
 h1 {
   font-size: 1.6rem;
-  line-height: 1.4;
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-2);
 }
 
 h2 {
   font-size: 1.2rem;
-  line-height: 1.5;
-  margin: 2.5rem 0 0.75rem;
-  padding-bottom: 0.25rem;
+  margin: 2.5rem 0 var(--space-3);
+  padding-bottom: var(--space-1);
   border-bottom: 1px solid var(--border);
 }
 
 h3 {
   font-size: 1.05rem;
-  margin: 1.75rem 0 0.5rem;
+  margin: 1.75rem 0 var(--space-2);
 }
 
 p,
 ul,
 ol {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-4);
+}
+
+/* 本文の1行が長くなりすぎないようにする */
+main p,
+main li {
+  max-width: var(--measure);
 }
 
 ul,
 ol {
-  padding-left: 1.5rem;
+  padding-left: var(--space-5);
 }
 
 li + li {
-  margin-top: 0.25rem;
+  margin-top: var(--space-1);
 }
 
 .lead {
@@ -189,9 +261,9 @@ li + li {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 1rem 1.25rem;
-  margin: 0 0 1rem;
+  border-radius: var(--radius-s);
+  padding: var(--space-4) 1.25rem;
+  margin: 0 0 var(--space-4);
 }
 
 .card > :last-child {
@@ -211,20 +283,19 @@ li + li {
 
 .site-footer .wrap {
   padding-top: 1.25rem;
-  padding-bottom: 2rem;
+  padding-bottom: var(--space-6);
 }
 
 .site-footer p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-2);
 }
 
 .button {
   display: inline-block;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-s);
   background: var(--accent);
-  /* ライトでは白、ダークでは黒に近い文字にして、どちらでも読みやすくする */
-  color: var(--bg);
+  color: var(--on-accent);
   font-weight: 700;
   text-decoration: none;
 }
@@ -234,7 +305,7 @@ li + li {
 }
 
 .notice {
-  padding: 0.5rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border-left: 4px solid var(--accent);
   background: var(--surface);
 }
@@ -242,7 +313,7 @@ li + li {
 code {
   /* コマンドの途中で折り返さない */
   white-space: nowrap;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.92em;
   padding: 0 0.25em;
   border: 1px solid var(--border);
@@ -254,7 +325,7 @@ code {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-4);
   font-size: 0.95rem;
 }
 
@@ -262,13 +333,13 @@ th,
 td {
   text-align: left;
   vertical-align: top;
-  padding: 0.4rem 0.5rem;
+  padding: 0.4rem var(--space-2);
   border-bottom: 1px solid var(--border);
 }
 
 th {
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 td:first-child {
@@ -283,9 +354,9 @@ td:first-child code {
 .toc {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1.25rem;
-  margin: 0 0 1.5rem;
+  border-radius: var(--radius-s);
+  padding: var(--space-3) 1.25rem;
+  margin: 0 0 var(--space-5);
 }
 
 .toc ul {
@@ -301,7 +372,6 @@ td:first-child code {
  * 広い画面（パソコン）: スマホと同じ細い1列を真ん中に置くと左右が大きく空くため、幅を広げて並べる。
  * - 紹介のページ: まとまり（section）を .grid-2 / .grid-3 で、カードを .cards で横に並べる
  * - 長い文書（目次のあるページ）: 左に目次を固定し、右に本文
- * - 長い文章の行は、読みやすい長さで折り返す
  * どれも狭い画面では効かず、スマホの表示は変わらない
  */
 @media (min-width: 64rem) {
@@ -310,31 +380,22 @@ td:first-child code {
   }
 
   .wrap {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
   }
 
-  /* .wrap の余白の指定で main の上下の余白が消えていたため、ここで付け直す */
   main.wrap {
     padding-top: 2.5rem;
-    padding-bottom: 3rem;
   }
 
   h1 {
     font-size: 1.9rem;
   }
 
-  .hero > p,
-  main > p,
-  main > ul,
-  main > ol {
-    max-width: 48rem;
-  }
-
   .grid-2,
   .grid-3 {
     display: grid;
-    gap: 0 3rem;
+    gap: 0 var(--space-7);
     align-items: start;
   }
 
@@ -349,7 +410,7 @@ td:first-child code {
   .cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--space-4);
     align-items: stretch;
   }
 
@@ -360,8 +421,8 @@ td:first-child code {
   /* 長い文書: 左に目次（画面に残す）、右に本文 */
   main:has(> .toc) {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 48rem);
-    column-gap: 3rem;
+    grid-template-columns: 15rem minmax(0, var(--measure));
+    column-gap: var(--space-7);
     align-items: start;
   }
 
@@ -374,8 +435,8 @@ td:first-child code {
     grid-column: 1;
     grid-row: 1 / span 300;
     position: sticky;
-    top: 1.5rem;
-    max-height: calc(100vh - 3rem);
+    top: var(--space-5);
+    max-height: calc(100vh - var(--space-7));
     overflow-y: auto;
     font-size: 0.9rem;
   }
@@ -390,6 +451,6 @@ td:first-child code {
   }
 
   main:has(> .toc) > h2:first-of-type {
-    margin-top: 1.5rem;
+    margin-top: var(--space-5);
   }
 }
